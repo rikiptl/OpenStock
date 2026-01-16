@@ -111,6 +111,18 @@ declare global {
         onWatchlistChange?: (symbol: string, isAdded: boolean) => void;
     };
 
+    type WatchlistGroupSummary = {
+        id: string;
+        name: string;
+        symbols: string[];
+        createdAt: string;
+    };
+
+    type CreateWatchlistGroupPayload = {
+        name: string;
+        symbols: string[];
+    };
+
     type QuoteData = {
         c?: number;
         dp?: number;
@@ -150,6 +162,28 @@ declare global {
 
     type AlertsListProps = {
         alertData: Alert[] | undefined;
+    };
+
+    type ScreenerSummary = {
+        id: string;
+        name: string;
+        sector: string;
+        minPrice?: string;
+        maxPrice?: string;
+        minMarketCap?: string;
+        maxMarketCap?: string;
+        sentimentFocus?: string;
+        createdAt: string;
+    };
+
+    type CreateScreenerPayload = {
+        name: string;
+        sector: string;
+        minPrice?: string;
+        maxPrice?: string;
+        minMarketCap?: string;
+        maxMarketCap?: string;
+        sentimentFocus?: string;
     };
 
     type MarketNewsArticle = {
