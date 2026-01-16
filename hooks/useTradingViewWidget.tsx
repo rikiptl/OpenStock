@@ -3,10 +3,11 @@ import { useEffect, useRef }     from "react";
 
 const useTradingViewWidget = (scriptUrl: string, config: Record<string, unknown>, height = 600) => {
     const containerRef = useRef<HTMLDivElement | null>(null);
+    const configKey = JSON.stringify(config);
 
     useEffect(() => {
         if (!containerRef.current) return;
-        if (containerRef.current.dataset.loaded) return;
+        if (containerRef.current.dataset.loaded === configKey) return;
         containerRef.current.innerHTML = `<div class="tradingview-widget-container__widget" style="width: 100%; height: ${height}px;"></div>`;
 
         const script = document.createElement("script");
@@ -15,7 +16,7 @@ const useTradingViewWidget = (scriptUrl: string, config: Record<string, unknown>
         script.innerHTML = JSON.stringify(config);
 
         containerRef.current.appendChild(script);
-        containerRef.current.dataset.loaded = 'true';
+        containerRef.current.dataset.loaded = configKey;
 
         return () => {
             if(containerRef.current) {
@@ -23,7 +24,7 @@ const useTradingViewWidget = (scriptUrl: string, config: Record<string, unknown>
                 delete containerRef.current.dataset.loaded;
             }
         }
-    }, [scriptUrl, config, height])
+    }, [scriptUrl, configKey, height])
 
     return containerRef;
 }

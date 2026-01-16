@@ -111,6 +111,18 @@ declare global {
         onWatchlistChange?: (symbol: string, isAdded: boolean) => void;
     };
 
+    type WatchlistGroupSummary = {
+        id: string;
+        name: string;
+        symbols: string[];
+        createdAt: string;
+    };
+
+    type CreateWatchlistGroupPayload = {
+        name: string;
+        symbols: string[];
+    };
+
     type QuoteData = {
         c?: number;
         dp?: number;
@@ -150,6 +162,85 @@ declare global {
 
     type AlertsListProps = {
         alertData: Alert[] | undefined;
+    };
+
+    type ScreenerSummary = {
+        id: string;
+        name: string;
+        sector: string;
+        minPrice?: string;
+        maxPrice?: string;
+        minMarketCap?: string;
+        maxMarketCap?: string;
+        sentimentFocus?: string;
+        autoAlertEnabled?: boolean;
+        autoAlertRule?: string;
+        createdAt: string;
+    };
+
+    type CreateScreenerPayload = {
+        name: string;
+        sector: string;
+        minPrice?: string;
+        maxPrice?: string;
+        minMarketCap?: string;
+        maxMarketCap?: string;
+        sentimentFocus?: string;
+        autoAlertEnabled?: boolean;
+        autoAlertRule?: string;
+    };
+
+    type AlertSummary = {
+        id: string;
+        symbol: string;
+        name: string;
+        kind: 'price' | 'volume' | 'indicator';
+        direction?: 'above' | 'below';
+        threshold?: number;
+        indicatorType?: 'rsi' | 'macd' | 'vwap';
+        indicatorCondition?: 'crossesAbove' | 'crossesBelow' | 'greaterThan' | 'lessThan';
+        indicatorValue?: number;
+        active: boolean;
+        createdAt: string;
+    };
+
+    type CreateAlertPayload = {
+        symbol: string;
+        name: string;
+        kind: 'price' | 'volume' | 'indicator';
+        direction?: 'above' | 'below';
+        threshold?: number;
+        indicatorType?: 'rsi' | 'macd' | 'vwap';
+        indicatorCondition?: 'crossesAbove' | 'crossesBelow' | 'greaterThan' | 'lessThan';
+        indicatorValue?: number;
+        active?: boolean;
+    };
+
+    type UserSettingsSummary = {
+        id: string;
+        newsDigestFrequency: 'daily' | 'weekly' | 'off';
+        alertDigestFrequency: 'immediate' | 'daily' | 'weekly';
+        includeWatchlistNews: boolean;
+    };
+
+    type UserSettingsPayload = {
+        newsDigestFrequency: 'daily' | 'weekly' | 'off';
+        alertDigestFrequency: 'immediate' | 'daily' | 'weekly';
+        includeWatchlistNews: boolean;
+    };
+
+    type HoldingSummary = {
+        id: string;
+        symbol: string;
+        shares: number;
+        costBasis: number;
+        createdAt: string;
+    };
+
+    type CreateHoldingPayload = {
+        symbol: string;
+        shares: number;
+        costBasis: number;
     };
 
     type MarketNewsArticle = {
